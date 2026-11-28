@@ -1,0 +1,8 @@
+{
+  "name": "Espectro Adulto",
+  "description": "Assistente diário de autonomia, regulação sensorial e suporte à função executiva para adultos autistas (TEA nível 1/2).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

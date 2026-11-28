@@ -1,0 +1,97 @@
+{
+  "id": "/",
+  "name": "Espectro Adulto",
+  "short_name": "Espectro Adulto",
+  "description": "Assistente diário de autonomia, regulação sensorial e suporte à função executiva para adultos autistas (TEA nível 1/2).",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#181A1F",
+  "theme_color": "#181A1F",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "categories": ["health", "lifestyle", "productivity"],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Espectro Adulto no celular com navegação inferior em 4 abas e Modo Crise"
+    },
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Espectro Adulto em tela ampla com Tradutor Social e ferramentas de regulação"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Modo Crise",
+      "short_name": "Crise",
+      "description": "Abrir cartões não-verbais, respiração 4-4-4-4 e ruído marrom",
+      "url": "/?modo=crise",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Bateria Social",
+      "short_name": "Bateria",
+      "description": "Fazer check-in rápido de energia social e sensorial",
+      "url": "/?aba=bateria",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
