@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {
-  BarChart3,
   ExternalLink,
   Github,
   Linkedin,
@@ -28,7 +27,6 @@ interface RegulationToolkitProps {
   onSaveCards: (cards: CommunicationCard[]) => void;
   initialSection?: RegulationSection;
   compactHeader?: boolean;
-  onOpenAccessStats?: () => void;
 }
 
 const BREATH_PHASES = [
@@ -45,7 +43,6 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
   onSaveCards,
   initialSection = 'cartoes',
   compactHeader = false,
-  onOpenAccessStats,
 }) => {
   const [section, setSection] = useState<RegulationSection>(initialSection);
 
@@ -602,41 +599,28 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
             ferramenta de apoio diário e não substitui acompanhamento profissional.
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={CREATOR_LINKS.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#5C7AEA] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#5C7AEA] dark:hover:bg-[#262A33]"
-              >
-                <Linkedin className="h-3.5 w-3.5 text-[#5C7AEA]" aria-hidden="true" />
-                <span>{CREATOR_LINKS.linkedinLabel}</span>
-                <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-              </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={CREATOR_LINKS.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#5C7AEA] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#5C7AEA] dark:hover:bg-[#262A33]"
+            >
+              <Linkedin className="h-3.5 w-3.5 text-[#5C7AEA]" aria-hidden="true" />
+              <span>{CREATOR_LINKS.linkedinLabel}</span>
+              <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+            </a>
 
-              <a
-                href={CREATOR_LINKS.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#6B9080] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#6B9080] dark:hover:bg-[#262A33]"
-              >
-                <Github className="h-3.5 w-3.5 text-[#527264] dark:text-[#86B09E]" aria-hidden="true" />
-                <span>{CREATOR_LINKS.githubLabel}</span>
-                <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-              </a>
-            </div>
-
-            {onOpenAccessStats && (
-              <button
-                type="button"
-                onClick={onOpenAccessStats}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-transparent px-2.5 py-2 text-xs font-medium text-[#575B66] transition-colors hover:border-[#DDD9CE] hover:text-[#1E2026] dark:text-[#8E96A4] dark:hover:border-[#2E333E] dark:hover:text-[#E6E8EC]"
-              >
-                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Painel de acessos</span>
-              </button>
-            )}
+            <a
+              href={CREATOR_LINKS.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#6B9080] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#6B9080] dark:hover:bg-[#262A33]"
+            >
+              <Github className="h-3.5 w-3.5 text-[#527264] dark:text-[#86B09E]" aria-hidden="true" />
+              <span>{CREATOR_LINKS.githubLabel}</span>
+              <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+            </a>
           </div>
         </aside>
       )}

@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {
-  BarChart3,
   BatteryMedium,
   Github,
   Linkedin,
@@ -41,8 +40,6 @@ import {TaskUnblocker} from './components/TaskUnblocker';
 import {BatteryTracker} from './components/BatteryTracker';
 import {RegulationToolkit} from './components/RegulationToolkit';
 import {CrisisModeOverlay} from './components/CrisisModeOverlay';
-import {AccessStatsModal} from './components/AccessStatsModal';
-import {recordAnonymousVisit} from './firebase';
 import {CREATOR_LINKS} from './config/creator';
 
 const NAV_ITEMS: Array<{
@@ -101,10 +98,6 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('modo') === 'crise';
   });
-  const [accessStatsOpen, setAccessStatsOpen] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('painel') === 'acessos';
-  });
 
   const [cards, setCards] = useState<CommunicationCard[]>(() => loadCommunicationCards());
   const [batteryHistory, setBatteryHistory] = useState<BatteryCheckIn[]>(() =>
@@ -115,10 +108,6 @@ export default function App() {
   const [audioState, setAudioState] = useState<AudioEngineState>(() => audioEngine.getState());
 
   const isOnline = useOnlineStatus();
-
-  useEffect(() => {
-    void recordAnonymousVisit();
-  }, []);
 
   useEffect(() => {
     return audioEngine.subscribe(setAudioState);
@@ -333,11 +322,7 @@ export default function App() {
         )}
 
         {activeTab === 'regulacao' && (
-          <RegulationToolkit
-            cards={cards}
-            onSaveCards={handleSaveCards}
-            onOpenAccessStats={() => setAccessStatsOpen(true)}
-          />
+          <RegulationToolkit cards={cards} onSaveCards={handleSaveCards} />
         )}
       </main>
 
@@ -364,14 +349,6 @@ export default function App() {
               <Github className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{CREATOR_LINKS.githubLabel}</span>
             </a>
-            <button
-              type="button"
-              onClick={() => setAccessStatsOpen(true)}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1E2026] dark:hover:text-[#E6E8EC]"
-            >
-              <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Painel de acessos</span>
-            </button>
           </div>
         </div>
       </footer>
@@ -424,9 +401,6 @@ export default function App() {
         cards={cards}
         onSaveCards={handleSaveCards}
       />
-
-      {/* Painel privado de acessos (somente proprietário autenticado) */}
-      <AccessStatsModal isOpen={accessStatsOpen} onClose={() => setAccessStatsOpen(false)} />
     </div>
   );
 }
