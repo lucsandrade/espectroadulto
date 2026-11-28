@@ -1,6 +1,9 @@
 import React, {useEffect, useState} from 'react';
 import {
+  BarChart3,
   BatteryMedium,
+  Github,
+  Linkedin,
   ListChecks,
   MessageSquareText,
   Moon,
@@ -38,6 +41,9 @@ import {TaskUnblocker} from './components/TaskUnblocker';
 import {BatteryTracker} from './components/BatteryTracker';
 import {RegulationToolkit} from './components/RegulationToolkit';
 import {CrisisModeOverlay} from './components/CrisisModeOverlay';
+import {AccessStatsModal} from './components/AccessStatsModal';
+import {recordAnonymousVisit} from './firebase';
+import {CREATOR_LINKS} from './config/creator';
 
 const NAV_ITEMS: Array<{
   id: AppTab;
@@ -95,6 +101,10 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('modo') === 'crise';
   });
+  const [accessStatsOpen, setAccessStatsOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('painel') === 'acessos';
+  });
 
   const [cards, setCards] = useState<CommunicationCard[]>(() => loadCommunicationCards());
   const [batteryHistory, setBatteryHistory] = useState<BatteryCheckIn[]>(() =>
@@ -105,6 +115,10 @@ export default function App() {
   const [audioState, setAudioState] = useState<AudioEngineState>(() => audioEngine.getState());
 
   const isOnline = useOnlineStatus();
+
+  useEffect(() => {
+    void recordAnonymousVisit();
+  }, []);
 
   useEffect(() => {
     return audioEngine.subscribe(setAudioState);
@@ -319,15 +333,46 @@ export default function App() {
         )}
 
         {activeTab === 'regulacao' && (
-          <RegulationToolkit cards={cards} onSaveCards={handleSaveCards} />
+          <RegulationToolkit
+            cards={cards}
+            onSaveCards={handleSaveCards}
+            onOpenAccessStats={() => setAccessStatsOpen(true)}
+          />
         )}
       </main>
 
       {/* Rodapé discreto no desktop */}
       <footer className="hidden md:block border-t border-[#DDD9CE] py-5 text-xs text-[#575B66] dark:border-[#262A33] dark:text-[#848C9A]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6">
           <span>Espectro Adulto · Privacidade local no navegador</span>
-          <span>Sem login obrigatório · Cartões e histórico salvos apenas neste dispositivo</span>
+          <div className="flex items-center gap-5">
+            <a
+              href={CREATOR_LINKS.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1E2026] dark:hover:text-[#E6E8EC]"
+            >
+              <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{CREATOR_LINKS.linkedinLabel}</span>
+            </a>
+            <a
+              href={CREATOR_LINKS.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1E2026] dark:hover:text-[#E6E8EC]"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{CREATOR_LINKS.githubLabel}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setAccessStatsOpen(true)}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1E2026] dark:hover:text-[#E6E8EC]"
+            >
+              <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Painel de acessos</span>
+            </button>
+          </div>
         </div>
       </footer>
 
@@ -379,6 +424,9 @@ export default function App() {
         cards={cards}
         onSaveCards={handleSaveCards}
       />
+
+      {/* Painel privado de acessos (somente proprietário autenticado) */}
+      <AccessStatsModal isOpen={accessStatsOpen} onClose={() => setAccessStatsOpen(false)} />
     </div>
   );
 }

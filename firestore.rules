@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net — default deny all paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'necroinhofcar@gmail.com';
+    }
+
+    function isValidVisitEvent(data) {
+      return data.keys().hasAll(['dateKey', 'deviceType', 'isStandalone', 'createdAt'])
+        && data.keys().hasOnly(['dateKey', 'deviceType', 'isStandalone', 'createdAt'])
+        && data.dateKey is string
+        && data.dateKey.size() == 10
+        && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.deviceType is string
+        && data.deviceType.size() >= 6
+        && data.deviceType.size() <= 7
+        && (data.deviceType == 'mobile' || data.deviceType == 'desktop')
+        && data.isStandalone is bool
+        && data.createdAt == request.time;
+    }
+
+    // Coleção append-only de eventos anônimos de acesso
+    match /visit_events/{eventId} {
+      allow get: if isVerifiedAdmin() && isValidId(eventId);
+      allow list: if isVerifiedAdmin();
+      allow create: if isValidId(eventId) && isValidVisitEvent(incoming());
+      allow update: if false;
+      allow delete: if isVerifiedAdmin() && isValidId(eventId);
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "VisitEvent": {
+      "title": "VisitEvent",
+      "description": "Registro anônimo de acesso ao aplicativo, sem nenhum dado pessoal identificável.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "description": "Data local do acesso no formato YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "Categoria genérica de tela do dispositivo.",
+          "enum": ["mobile", "desktop"],
+          "minLength": 6,
+          "maxLength": 7
+        },
+        "isStandalone": {
+          "type": "boolean",
+          "description": "Indica se o acesso ocorreu em modo aplicativo instalado (PWA/TWA) ou navegador."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de servidor preenchido com serverTimestamp()."
+        }
+      },
+      "required": ["dateKey", "deviceType", "isStandalone", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/visit_events/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/VisitEvent"
+      },
+      "description": "Coleção append-only de eventos anônimos de acesso. Qualquer visitante pode registrar uma visita válida; apenas a conta administradora verificada pode consultar ou remover registros."
+    }
+  }
+}
