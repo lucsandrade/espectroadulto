@@ -1,4 +1,4 @@
-const CACHE_NAME = 'espectro-adulto-v1';
+const CACHE_NAME = 'espectro-adulto-v2';
 
 const PRECACHE_URLS = [
   '/',
@@ -12,6 +12,16 @@ const PRECACHE_URLS = [
   '/pwa-maskable-512x512.png',
 ];
 
+const DEV_BYPASS_PREFIXES = [
+  '/api/',
+  '/src/',
+  '/node_modules/',
+  '/@vite',
+  '/@react-refresh',
+  '/@fs/',
+  '/@id/',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
@@ -23,14 +33,21 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      const oldKeys = keys.filter((key) => key !== CACHE_NAME);
+      await Promise.all(oldKeys.map((key) => caches.delete(key)));
+      await self.clients.claim();
+
+      if (oldKeys.length > 0) {
+        const windowClients = await self.clients.matchAll({type: 'window'});
+        for (const client of windowClients) {
+          if ('navigate' in client) {
+            client.navigate(client.url).catch(() => {});
+          }
+        }
+      }
+    })()
   );
 });
 
@@ -43,12 +60,16 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Nunca interceptar rotas da API do servidor (/api/*)
-  if (url.pathname.startsWith('/api/')) {
+  // Nunca interceptar APIs nem módulos do servidor de desenvolvimento Vite
+  if (
+    DEV_BYPASS_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)) ||
+    url.searchParams.has('v') ||
+    url.searchParams.has('t')
+  ) {
     return;
   }
 
-  // Navegação de páginas: rede primeiro com fallback offline garantido para o app shell
+  // Navegação de páginas: rede primeiro com fallback offline para o app shell
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -64,29 +85,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Recursos estáticos do mesmo domínio e fontes: stale-while-revalidate para funcionamento offline
+  // Assets estáticos de produção (/assets/*), ícones e Google Fonts: rede primeiro com cache offline
   const isSameOrigin = url.origin === self.location.origin;
   const isGoogleFont =
     url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
 
   if (isSameOrigin || isGoogleFont) {
     event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        const networkFetch = fetch(request)
-          .then((networkResponse) => {
-            if (
-              networkResponse &&
-              (networkResponse.ok || networkResponse.type === 'opaque')
-            ) {
-              const copy = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-            }
-            return networkResponse;
-          })
-          .catch(() => cachedResponse);
-
-        return cachedResponse || networkFetch;
-      })
+      fetch(request)
+        .then((networkResponse) => {
+          if (
+            networkResponse &&
+            (networkResponse.ok || networkResponse.type === 'opaque')
+          ) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request))
     );
   }
 });

@@ -7,7 +7,7 @@ import type {
 } from '../types';
 
 const KEYS = {
-  THEME: 'espectro_adulto_theme_v1',
+  THEME: 'espectro_adulto_theme_v2',
   CARDS: 'espectro_adulto_cards_v1',
   BATTERY: 'espectro_adulto_battery_v1',
   ACTIVE_TASK: 'espectro_adulto_active_task_v1',
@@ -57,12 +57,12 @@ function safeParse<T>(raw: string | null, fallback: T): T {
 }
 
 export function loadTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   const stored = window.localStorage.getItem(KEYS.THEME);
   if (stored === 'light' || stored === 'dark') {
     return stored;
   }
-  return 'dark';
+  return 'light';
 }
 
 export function saveTheme(theme: ThemeMode): void {

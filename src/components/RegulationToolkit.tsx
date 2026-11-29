@@ -5,12 +5,12 @@ import {
   Linkedin,
   Maximize2,
   MessageSquarePlus,
+  Moon,
   Pause,
   Play,
   Plus,
   RotateCcw,
   Sun,
-  Moon,
   Trash2,
   Volume2,
   VolumeX,
@@ -57,7 +57,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
   // Estado da Respiração 4-4-4-4
   const [breathingActive, setBreathingActive] = useState(false);
   const [phaseIndex, setPhaseIndex] = useState(0);
-  const [phaseElapsed, setPhaseElapsed] = useState(0); // 0..3 segundos
+  const [phaseElapsed, setPhaseElapsed] = useState(0);
   const [cyclesCompleted, setCyclesCompleted] = useState(0);
 
   // Estado do Gerador de Som (Web Audio API)
@@ -146,7 +146,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
       <div
         role="tablist"
         aria-label="Ferramentas de regulação sensorial"
-        className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#ECEAE2] p-1 dark:bg-[#20232A]"
+        className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3EFE9] p-1 dark:bg-[#1E2130]"
       >
         {(
           [
@@ -163,10 +163,10 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => setSection(tab.id)}
-              className={`min-h-[44px] rounded-lg px-2 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap truncate ${
+              className={`min-h-[44px] rounded-xl px-2 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap truncate ${
                 active
-                  ? 'bg-[#FBFAF7] text-[#1E2026] shadow-xs dark:bg-[#2B303B] dark:text-[#F3F4F6]'
-                  : 'text-[#575B66] hover:text-[#1E2026] dark:text-[#9CA3AF] dark:hover:text-[#E6E8EC]'
+                  ? 'bg-[#FFFDFB] text-[#3F414E] shadow-xs dark:bg-[#2A2E44] dark:text-[#F1F2F7]'
+                  : 'text-[#75788A] hover:text-[#3F414E] dark:text-[#969CB5] dark:hover:text-[#F1F2F7]'
               }`}
             >
               {tab.label}
@@ -179,13 +179,13 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
       {section === 'cartoes' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#575B66] dark:text-[#9CA3AF]">
+            <p className="text-sm text-[#75788A] dark:text-[#969CB5]">
               Toque em qualquer cartão para exibir em tela cheia com letras grandes.
             </p>
             <button
               type="button"
               onClick={() => setAddingCard((v) => !v)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#6B9080] bg-[#6B9080]/15 px-4 py-2 text-xs sm:text-sm font-medium text-[#1E2026] transition-colors hover:bg-[#6B9080]/25 dark:text-[#E6E8EC] whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-[#6E947A] bg-[#EAF3E8] px-4 py-2 text-xs sm:text-sm font-medium text-[#3F414E] transition-colors hover:bg-[#DFECDC] dark:border-[#6E947A]/60 dark:bg-[#212D26] dark:text-[#F1F2F7] whitespace-nowrap"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>{addingCard ? 'Cancelar' : 'Novo cartão'}</span>
@@ -195,12 +195,12 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           {addingCard && (
             <form
               onSubmit={handleAddCard}
-              className="rounded-2xl border border-[#DDD9CE] bg-[#FBFAF7] p-5 space-y-4 dark:border-[#2E333E] dark:bg-[#20232A]"
+              className="rounded-[24px] border border-[#EAE4DC] bg-[#FFFDFB] p-5 space-y-4 shadow-[0_4px_20px_rgba(63,65,78,0.04)] dark:border-[#2B2F42] dark:bg-[#1E2130]"
             >
               <div>
                 <label
                   htmlFor="new-card-text"
-                  className="block text-sm font-medium text-[#1E2026] dark:text-[#E6E8EC]"
+                  className="block text-sm font-semibold text-[#3F414E] dark:text-[#F1F2F7]"
                 >
                   Texto do cartão personalizado
                 </label>
@@ -211,7 +211,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
                   value={newCardText}
                   onChange={(e) => setNewCardText(e.target.value)}
                   placeholder="Ex.: Preciso de 10 minutos sem estímulos sonoros antes de continuar a conversa."
-                  className="mt-2 w-full rounded-xl border border-[#D4CFC2] bg-[#F4F3EE] px-4 py-3 text-base text-[#1E2026] placeholder:text-[#787D8A] focus:border-[#6B9080] focus:outline-none dark:border-[#323846] dark:bg-[#181A1F] dark:text-[#E6E8EC]"
+                  className="mt-2 w-full rounded-2xl border border-[#E3DDD3] bg-[#FAF8F5] px-4 py-3 text-base text-[#3F414E] placeholder:text-[#9699AA] focus:border-[#6E947A] focus:outline-none dark:border-[#30354A] dark:bg-[#161822] dark:text-[#F1F2F7]"
                 />
               </div>
 
@@ -222,10 +222,10 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
                       key={cat}
                       type="button"
                       onClick={() => setNewCardCategory(cat)}
-                      className={`min-h-[38px] rounded-lg border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`min-h-[38px] rounded-xl border px-3 py-1 text-xs font-medium transition-colors ${
                         newCardCategory === cat
-                          ? 'border-[#5C7AEA] bg-[#5C7AEA]/15 text-[#1E2026] dark:text-[#E6E8EC]'
-                          : 'border-[#DDD9CE] text-[#575B66] dark:border-[#2E333E] dark:text-[#9CA3AF]'
+                          ? 'border-[#7C86E8] bg-[#ECEEFF] text-[#3F414E] dark:border-[#8E97FD] dark:bg-[#232740] dark:text-[#F1F2F7]'
+                          : 'border-[#EAE4DC] text-[#75788A] dark:border-[#2B2F42] dark:text-[#969CB5]'
                       }`}
                     >
                       {cat}
@@ -236,7 +236,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
                 <button
                   type="submit"
                   disabled={!newCardText.trim()}
-                  className="min-h-[44px] rounded-xl bg-[#6B9080] px-5 py-2.5 text-sm font-semibold text-[#111417] transition-colors hover:bg-[#5E8272] disabled:opacity-50"
+                  className="min-h-[44px] rounded-2xl bg-[#6E947A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5E836A] disabled:opacity-50"
                 >
                   Salvar cartão
                 </button>
@@ -248,26 +248,26 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
             {cards.map((card) => (
               <div
                 key={card.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#DDD9CE] bg-[#FBFAF7] p-5 transition-colors hover:border-[#6B9080] dark:border-[#2E333E] dark:bg-[#20232A] dark:hover:border-[#6B9080]"
+                className="group flex flex-col justify-between rounded-[24px] border border-[#EAE4DC] bg-[#FFFDFB] p-5 shadow-[0_4px_20px_rgba(63,65,78,0.04)] transition-colors hover:border-[#6E947A] dark:border-[#2B2F42] dark:bg-[#1E2130] dark:hover:border-[#6E947A]"
               >
                 <button
                   type="button"
                   onClick={() => setFullscreenCard(card)}
                   className="text-left focus:outline-none"
                 >
-                  <span className="text-xs text-[#575B66] dark:text-[#9CA3AF]">
+                  <span className="text-xs text-[#75788A] dark:text-[#969CB5]">
                     {card.category} {!card.isDefault && '· Personalizado'}
                   </span>
-                  <p className="mt-2.5 text-lg font-medium leading-snug text-[#1E2026] dark:text-[#F3F4F6]">
+                  <p className="mt-2.5 text-lg font-medium leading-snug text-[#3F414E] dark:text-[#F1F2F7]">
                     {card.text}
                   </p>
                 </button>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#E5E2D9] pt-3.5 dark:border-[#2E333E]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#EFEAE2] pt-3.5 dark:border-[#2B2F42]">
                   <button
                     type="button"
                     onClick={() => setFullscreenCard(card)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[#527264] hover:underline dark:text-[#86B09E]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#4E7459] hover:underline dark:text-[#8DC09C]"
                   >
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Abrir em tela cheia</span>
@@ -278,7 +278,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
                       type="button"
                       onClick={() => handleDeleteCard(card.id)}
                       aria-label="Excluir cartão"
-                      className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#787D8A] transition-colors hover:bg-[#ECEAE2] hover:text-[#1E2026] dark:hover:bg-[#262A33] dark:hover:text-[#E6E8EC]"
+                      className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#8E92A4] transition-colors hover:bg-[#F3EFE9] hover:text-[#3F414E] dark:hover:bg-[#25293B] dark:hover:text-[#F1F2F7]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -293,7 +293,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               <button
                 type="button"
                 onClick={handleRestoreDefaults}
-                className="text-xs text-[#575B66] underline-offset-4 hover:underline dark:text-[#9CA3AF]"
+                className="text-xs text-[#75788A] underline-offset-4 hover:underline dark:text-[#969CB5]"
               >
                 Restaurar cartões padrão
               </button>
@@ -304,56 +304,54 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
 
       {/* 2. Guia Visual de Respiração 4-4-4-4 */}
       {section === 'respiracao' && (
-        <div className="mx-auto max-w-xl rounded-2xl border border-[#DDD9CE] bg-[#FBFAF7] p-6 sm:p-10 text-center dark:border-[#2E333E] dark:bg-[#20232A]">
-          <p className="text-xs text-[#575B66] dark:text-[#9CA3AF]">
+        <div className="mx-auto max-w-xl rounded-[24px] border border-[#EAE4DC] bg-[#FFFDFB] p-6 sm:p-10 text-center shadow-[0_4px_20px_rgba(63,65,78,0.04)] dark:border-[#2B2F42] dark:bg-[#1E2130]">
+          <p className="text-xs text-[#75788A] dark:text-[#969CB5]">
             Respiração quadrada · 4s inspirar · 4s segurar · 4s expirar · 4s pausa
           </p>
 
-          {/* Círculo visual lento e suave (sem piscar) */}
           <div className="my-10 flex items-center justify-center">
             <div className="relative flex h-52 w-52 items-center justify-center">
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full bg-[#6B9080]/18 transition-transform duration-[4000ms] ease-in-out"
+                className="absolute inset-4 rounded-full bg-[#6E947A]/20 transition-transform duration-[4000ms] ease-in-out"
                 style={{
                   transform: `scale(${breathingActive ? currentPhase.scale : 1})`,
                 }}
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-9 rounded-full border-2 border-[#6B9080]/60 transition-transform duration-[4000ms] ease-in-out"
+                className="absolute inset-9 rounded-full border-2 border-[#6E947A]/60 transition-transform duration-[4000ms] ease-in-out"
                 style={{
                   transform: `scale(${breathingActive ? currentPhase.scale : 1})`,
                 }}
               />
               <div className="relative z-10 flex flex-col items-center">
-                <span className="text-4xl font-semibold tabular-nums text-[#1E2026] dark:text-[#F3F4F6]">
+                <span className="font-display text-4xl font-bold tabular-nums text-[#3F414E] dark:text-[#F1F2F7]">
                   {breathingActive ? countdownNumber : '4'}
                 </span>
-                <span className="mt-1 text-base font-medium text-[#527264] dark:text-[#86B09E]">
+                <span className="mt-1 text-base font-medium text-[#4E7459] dark:text-[#8DC09C]">
                   {breathingActive ? currentPhase.label : 'Pronto'}
                 </span>
               </div>
             </div>
           </div>
 
-          <p className="min-h-[24px] text-sm text-[#4B4F5A] dark:text-[#B8BEC9]">
+          <p className="min-h-[24px] text-sm text-[#5A5D6E] dark:text-[#A5AAC0]">
             {breathingActive
               ? currentPhase.hint
               : 'Sem sons bruscos. Apenas acompanhe o ritmo visual no seu tempo.'}
           </p>
 
-          {/* Indicador das 4 fases (também serve de fallback acessível para reduced-motion) */}
           <div className="mt-6 grid grid-cols-4 gap-2">
             {BREATH_PHASES.map((p, idx) => {
               const isCurrent = breathingActive && idx === phaseIndex;
               return (
                 <div
                   key={p.label}
-                  className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
+                  className={`rounded-xl border px-2 py-2 text-xs font-medium transition-colors ${
                     isCurrent
-                      ? 'border-[#6B9080] bg-[#6B9080]/15 text-[#1E2026] dark:text-[#E6E8EC]'
-                      : 'border-[#E5E2D9] text-[#787D8A] dark:border-[#2E333E]'
+                      ? 'border-[#6E947A] bg-[#EAF3E8] text-[#3F414E] dark:bg-[#212D26] dark:text-[#F1F2F7]'
+                      : 'border-[#EFEAE2] text-[#8E92A4] dark:border-[#2B2F42]'
                   }`}
                 >
                   {p.label}
@@ -366,7 +364,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
             <button
               type="button"
               onClick={() => setBreathingActive((a) => !a)}
-              className="inline-flex min-h-[48px] min-w-[160px] items-center justify-center gap-2 rounded-xl bg-[#6B9080] px-6 py-3 text-sm font-semibold text-[#111417] transition-colors hover:bg-[#5E8272]"
+              className="inline-flex min-h-[48px] min-w-[160px] items-center justify-center gap-2 rounded-2xl bg-[#6E947A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5E836A]"
             >
               {breathingActive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               <span>{breathingActive ? 'Pausar guia' : 'Iniciar respiração'}</span>
@@ -377,7 +375,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
                 type="button"
                 onClick={resetBreathing}
                 aria-label="Reiniciar ciclos de respiração"
-                className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border border-[#DDD9CE] text-[#575B66] transition-colors hover:text-[#1E2026] dark:border-[#2E333E] dark:text-[#9CA3AF]"
+                className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-2xl border border-[#EAE4DC] text-[#75788A] transition-colors hover:text-[#3F414E] dark:border-[#2B2F42] dark:text-[#969CB5]"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -385,7 +383,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           </div>
 
           {cyclesCompleted > 0 && (
-            <p className="mt-4 text-xs tabular-nums text-[#575B66] dark:text-[#9CA3AF]">
+            <p className="mt-4 text-xs tabular-nums text-[#75788A] dark:text-[#969CB5]">
               Ciclos completos nesta sessão: {cyclesCompleted}
             </p>
           )}
@@ -394,17 +392,17 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
 
       {/* 3. Gerador de Ruído Marrom / Chuva Suave (Web Audio API) */}
       {section === 'som' && (
-        <div className="mx-auto max-w-2xl rounded-2xl border border-[#DDD9CE] bg-[#FBFAF7] p-6 sm:p-8 dark:border-[#2E333E] dark:bg-[#20232A]">
+        <div className="mx-auto max-w-2xl rounded-[24px] border border-[#EAE4DC] bg-[#FFFDFB] p-6 sm:p-8 shadow-[0_4px_20px_rgba(63,65,78,0.04)] dark:border-[#2B2F42] dark:bg-[#1E2130]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-base font-semibold text-[#1E2026] dark:text-[#E6E8EC]">
+            <h3 className="font-display text-base font-bold text-[#3F414E] dark:text-[#F1F2F7]">
               Som ambiente gerado no aparelho
             </h3>
-            <span className="text-xs text-[#575B66] dark:text-[#9CA3AF]">
+            <span className="text-xs text-[#75788A] dark:text-[#969CB5]">
               Funciona offline · entrada e saída suaves
             </span>
           </div>
 
-          <p className="mt-1.5 text-sm text-[#575B66] dark:text-[#9CA3AF]">
+          <p className="mt-1.5 text-sm text-[#75788A] dark:text-[#969CB5]">
             Áudio contínuo sintetizado via Web Audio API sem cortes bruscos, para mascarar ruídos
             externos imprevisíveis.
           </p>
@@ -416,19 +414,19 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               aria-pressed={audioState.preset === 'brown'}
               className={`flex min-h-[84px] flex-col items-start justify-center rounded-2xl border p-5 text-left transition-colors ${
                 audioState.preset === 'brown'
-                  ? 'border-[#6B9080] bg-[#6B9080]/15 text-[#1E2026] dark:text-[#F3F4F6]'
-                  : 'border-[#DDD9CE] bg-[#F4F3EE] text-[#1E2026] hover:border-[#6B9080] dark:border-[#2E333E] dark:bg-[#181A1F] dark:text-[#E6E8EC]'
+                  ? 'border-[#6E947A] bg-[#EAF3E8] text-[#3F414E] dark:bg-[#212D26] dark:text-[#F1F2F7]'
+                  : 'border-[#EAE4DC] bg-[#FAF8F5] text-[#3F414E] hover:border-[#6E947A] dark:border-[#2E3348] dark:bg-[#161822] dark:text-[#F1F2F7]'
               }`}
             >
               <div className="flex w-full items-center justify-between">
                 <span className="text-base font-semibold">Ruído marrom</span>
                 {audioState.preset === 'brown' ? (
-                  <Pause className="h-4 w-4 text-[#527264] dark:text-[#86B09E]" />
+                  <Pause className="h-4 w-4 text-[#4E7459] dark:text-[#8DC09C]" />
                 ) : (
-                  <Play className="h-4 w-4 text-[#787D8A]" />
+                  <Play className="h-4 w-4 text-[#8E92A4]" />
                 )}
               </div>
-              <span className="mt-1 text-xs text-[#575B66] dark:text-[#9CA3AF]">
+              <span className="mt-1 text-xs text-[#75788A] dark:text-[#969CB5]">
                 Frequências graves e macias, menos agudo que o ruído branco.
               </span>
             </button>
@@ -439,47 +437,47 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               aria-pressed={audioState.preset === 'rain'}
               className={`flex min-h-[84px] flex-col items-start justify-center rounded-2xl border p-5 text-left transition-colors ${
                 audioState.preset === 'rain'
-                  ? 'border-[#5C7AEA] bg-[#5C7AEA]/15 text-[#1E2026] dark:text-[#F3F4F6]'
-                  : 'border-[#DDD9CE] bg-[#F4F3EE] text-[#1E2026] hover:border-[#5C7AEA] dark:border-[#2E333E] dark:bg-[#181A1F] dark:text-[#E6E8EC]'
+                  ? 'border-[#7C86E8] bg-[#ECEEFF] text-[#3F414E] dark:bg-[#232740] dark:text-[#F1F2F7]'
+                  : 'border-[#EAE4DC] bg-[#FAF8F5] text-[#3F414E] hover:border-[#7C86E8] dark:border-[#2E3348] dark:bg-[#161822] dark:text-[#F1F2F7]'
               }`}
             >
               <div className="flex w-full items-center justify-between">
                 <span className="text-base font-semibold">Chuva suave</span>
                 {audioState.preset === 'rain' ? (
-                  <Pause className="h-4 w-4 text-[#4A66D1] dark:text-[#8BA3F8]" />
+                  <Pause className="h-4 w-4 text-[#5A65D1] dark:text-[#9DA6FF]" />
                 ) : (
-                  <Play className="h-4 w-4 text-[#787D8A]" />
+                  <Play className="h-4 w-4 text-[#8E92A4]" />
                 )}
               </div>
-              <span className="mt-1 text-xs text-[#575B66] dark:text-[#9CA3AF]">
+              <span className="mt-1 text-xs text-[#75788A] dark:text-[#969CB5]">
                 Chuva contínua e filtrada com variação lenta e previsível.
               </span>
             </button>
           </div>
 
           {/* Controle de volume suave */}
-          <div className="mt-6 space-y-2 border-t border-[#E5E2D9] pt-5 dark:border-[#2E333E]">
+          <div className="mt-6 space-y-2 border-t border-[#EFEAE2] pt-5 dark:border-[#2B2F42]">
             <div className="flex items-center justify-between text-sm">
               <label
                 htmlFor="ambient-volume"
-                className="flex items-center gap-2 font-medium text-[#1E2026] dark:text-[#E6E8EC]"
+                className="flex items-center gap-2 font-semibold text-[#3F414E] dark:text-[#F1F2F7]"
               >
                 {audioState.volume === 0 ? (
-                  <VolumeX className="h-4 w-4 text-[#787D8A]" />
+                  <VolumeX className="h-4 w-4 text-[#8E92A4]" />
                 ) : (
-                  <Volume2 className="h-4 w-4 text-[#527264] dark:text-[#86B09E]" />
+                  <Volume2 className="h-4 w-4 text-[#4E7459] dark:text-[#8DC09C]" />
                 )}
                 <span>Volume</span>
               </label>
-              <span className="text-xs font-medium tabular-nums text-[#575B66] dark:text-[#9CA3AF]">
+              <span className="text-xs font-medium tabular-nums text-[#75788A] dark:text-[#969CB5]">
                 {Math.round(audioState.volume * 100)}%
               </span>
             </div>
 
             <div className="relative flex items-center">
-              <div className="pointer-events-none absolute inset-x-0 h-2.5 overflow-hidden rounded-full bg-[#E5E2D9] dark:bg-[#181A1F]">
+              <div className="pointer-events-none absolute inset-x-0 h-2.5 overflow-hidden rounded-full bg-[#EFEAE2] dark:bg-[#161822]">
                 <div
-                  className="h-full rounded-full bg-[#6B9080]"
+                  className="h-full rounded-full bg-[#5DA89A]"
                   style={{width: `${Math.round(audioState.volume * 100)}%`}}
                 />
               </div>
@@ -499,16 +497,16 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           {/* Temporizador opcional de desligamento suave */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-[#575B66] dark:text-[#9CA3AF]">Desligar em:</span>
+              <span className="text-xs text-[#75788A] dark:text-[#969CB5]">Desligar em:</span>
               {([null, 10, 20, 40] as const).map((mins) => (
                 <button
                   key={String(mins)}
                   type="button"
                   onClick={() => audioEngine.setTimer(mins)}
-                  className={`min-h-[38px] rounded-lg border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
+                  className={`min-h-[38px] rounded-xl border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
                     audioState.timerMinutes === mins
-                      ? 'border-[#6B9080] bg-[#6B9080]/15 text-[#1E2026] dark:text-[#E6E8EC]'
-                      : 'border-[#DDD9CE] text-[#575B66] dark:border-[#2E333E] dark:text-[#9CA3AF]'
+                      ? 'border-[#6E947A] bg-[#EAF3E8] text-[#3F414E] dark:bg-[#212D26] dark:text-[#F1F2F7]'
+                      : 'border-[#EAE4DC] text-[#75788A] dark:border-[#2B2F42] dark:text-[#969CB5]'
                   }`}
                 >
                   {mins === null ? 'Contínuo' : `${mins} min`}
@@ -519,14 +517,14 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
             {audioState.preset !== 'none' && (
               <div className="flex items-center gap-3">
                 {audioState.remainingSeconds !== null && (
-                  <span className="text-xs tabular-nums text-[#575B66] dark:text-[#9CA3AF]">
+                  <span className="text-xs tabular-nums text-[#75788A] dark:text-[#969CB5]">
                     Restante: {formatRemaining(audioState.remainingSeconds)}
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => audioEngine.stop()}
-                  className="min-h-[40px] rounded-lg border border-[#DDD9CE] px-3.5 py-1.5 text-xs font-medium text-[#1E2026] transition-colors hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:text-[#E6E8EC] dark:hover:bg-[#262A33]"
+                  className="min-h-[40px] rounded-xl border border-[#EAE4DC] px-3.5 py-1.5 text-xs font-medium text-[#3F414E] transition-colors hover:bg-[#F3EFE9] dark:border-[#2B2F42] dark:text-[#F1F2F7] dark:hover:bg-[#25293B]"
                 >
                   Silenciar agora
                 </button>
@@ -544,8 +542,8 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           aria-label="Cartão de comunicação não-verbal em tela cheia"
           className={`fixed inset-0 z-[70] flex flex-col justify-between p-6 sm:p-10 transition-colors ${
             fullscreenLight
-              ? 'bg-[#F4F3EE] text-[#181A1F]'
-              : 'bg-[#14161A] text-[#F3F4F6]'
+              ? 'bg-[#FAF8F5] text-[#3F414E]'
+              : 'bg-[#161822] text-[#F1F2F7]'
           }`}
         >
           <div className="flex items-center justify-between gap-4">
@@ -554,10 +552,10 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               <button
                 type="button"
                 onClick={() => setFullscreenLight((v) => !v)}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-medium transition-colors ${
                   fullscreenLight
-                    ? 'border-[#CFCAC0] bg-[#ECEAE2] text-[#181A1F]'
-                    : 'border-[#2E333E] bg-[#20232A] text-[#E6E8EC]'
+                    ? 'border-[#DDD6CC] bg-[#F2EEE8] text-[#3F414E]'
+                    : 'border-[#2E3348] bg-[#1E2130] text-[#F1F2F7]'
                 }`}
               >
                 {fullscreenLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
@@ -566,10 +564,10 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               <button
                 type="button"
                 onClick={() => setFullscreenCard(null)}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-4 py-2 text-xs font-semibold transition-colors ${
                   fullscreenLight
-                    ? 'border-[#CFCAC0] bg-[#181A1F] text-[#F4F3EE]'
-                    : 'border-[#3B4252] bg-[#E6E8EC] text-[#181A1F]'
+                    ? 'border-[#3F414E] bg-[#3F414E] text-[#FAF8F5]'
+                    : 'border-[#F1F2F7] bg-[#F1F2F7] text-[#161822]'
                 }`}
               >
                 <X className="h-4 w-4" />
@@ -579,7 +577,7 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           </div>
 
           <div className="mx-auto flex max-w-4xl flex-1 items-center justify-center py-8 text-center">
-            <p className="font-display text-3xl sm:text-5xl md:text-6xl font-semibold leading-tight tracking-tight">
+            <p className="font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
               {fullscreenCard.text}
             </p>
           </div>
@@ -589,13 +587,14 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           </p>
         </div>
       )}
-      {/* Nota discreta de transparência, privacidade e contato no rodapé da aba Regulação */}
+
+      {/* Nota discreta de transparência, privacidade, sugestões e contato */}
       {!compactHeader && (
         <aside
           aria-label="Privacidade, transparência e contato"
-          className="space-y-4 border-t border-[#DDD9CE] pt-5 dark:border-[#262A33]"
+          className="space-y-4 border-t border-[#EAE4DC] pt-5 dark:border-[#292D3F]"
         >
-          <p className="text-xs leading-relaxed text-[#575B66] dark:text-[#8E96A4]">
+          <p className="text-xs leading-relaxed text-[#75788A] dark:text-[#8E94AC]">
             Seus registros e cartões ficam salvos apenas neste dispositivo. Este app é uma
             ferramenta de apoio diário e não substitui acompanhamento profissional.
           </p>
@@ -605,10 +604,10 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               href={CREATOR_LINKS.feedbackUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#6B9080] bg-[#6B9080]/15 px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:bg-[#6B9080]/25 dark:text-[#E6E8EC]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#7C86E8]/40 bg-[#ECEEFF] px-3.5 py-2 text-xs font-medium text-[#3F414E] transition-colors hover:bg-[#E1E4FF] dark:border-[#7C86E8]/35 dark:bg-[#232740] dark:text-[#E6E8F7]"
             >
               <MessageSquarePlus
-                className="h-3.5 w-3.5 text-[#527264] dark:text-[#86B09E]"
+                className="h-3.5 w-3.5 text-[#5A65D1] dark:text-[#9DA6FF]"
                 aria-hidden="true"
               />
               <span>{CREATOR_LINKS.feedbackLabel}</span>
@@ -619,9 +618,9 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               href={CREATOR_LINKS.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#5C7AEA] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#5C7AEA] dark:hover:bg-[#262A33]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#EAE4DC] bg-[#FFFDFB] px-3.5 py-2 text-xs font-medium text-[#3F414E] transition-colors hover:border-[#7C86E8] hover:bg-[#F5F2EC] dark:border-[#2B2F42] dark:bg-[#1E2130] dark:text-[#F1F2F7] dark:hover:border-[#7C86E8]"
             >
-              <Linkedin className="h-3.5 w-3.5 text-[#5C7AEA]" aria-hidden="true" />
+              <Linkedin className="h-3.5 w-3.5 text-[#7C86E8]" aria-hidden="true" />
               <span>{CREATOR_LINKS.linkedinLabel}</span>
               <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
             </a>
@@ -630,9 +629,9 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
               href={CREATOR_LINKS.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:border-[#6B9080] hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:border-[#6B9080] dark:hover:bg-[#262A33]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#EAE4DC] bg-[#FFFDFB] px-3.5 py-2 text-xs font-medium text-[#3F414E] transition-colors hover:border-[#6E947A] hover:bg-[#F5F2EC] dark:border-[#2B2F42] dark:bg-[#1E2130] dark:text-[#F1F2F7] dark:hover:border-[#6E947A]"
             >
-              <Github className="h-3.5 w-3.5 text-[#527264] dark:text-[#86B09E]" aria-hidden="true" />
+              <Github className="h-3.5 w-3.5 text-[#4E7459] dark:text-[#8DC09C]" aria-hidden="true" />
               <span>{CREATOR_LINKS.githubLabel}</span>
               <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
             </a>

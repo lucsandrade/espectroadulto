@@ -25,17 +25,17 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   render(): React.ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-[100dvh] items-center justify-center bg-[#181A1F] p-6 text-[#E6E8EC]">
-          <div className="w-full max-w-md rounded-2xl border border-[#2E333E] bg-[#20232A] p-6 text-center">
-            <h1 className="text-lg font-semibold">Algo inesperado aconteceu</h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+        <div className="flex min-h-[100dvh] items-center justify-center bg-[#FAF8F5] p-6 text-[#3F414E] dark:bg-[#161822] dark:text-[#F1F2F7]">
+          <div className="w-full max-w-md rounded-3xl border border-[#EAE4DC] bg-[#FFFDFB] p-6 text-center shadow-sm dark:border-[#2E3348] dark:bg-[#1E2130]">
+            <h1 className="font-display text-lg font-bold">Algo inesperado aconteceu</h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#75788A] dark:text-[#969CB5]">
               Seus cartões e histórico continuam salvos com segurança no navegador. Recarregue a
               página para continuar.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 min-h-[44px] w-full rounded-xl bg-[#6B9080] px-4 py-2.5 text-sm font-semibold text-[#111417] transition-colors hover:bg-[#5E8272]"
+              className="mt-5 min-h-[44px] w-full rounded-2xl bg-[#7C86E8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#6B75DC]"
             >
               Recarregar aplicativo
             </button>

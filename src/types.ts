@@ -1,4 +1,4 @@
-export type AppTab = 'tradutor' | 'tarefas' | 'bateria' | 'regulacao';
+export type AppTab = 'inicio' | 'tradutor' | 'tarefas' | 'bateria' | 'regulacao';
 
 export type ThemeMode = 'dark' | 'light';
 

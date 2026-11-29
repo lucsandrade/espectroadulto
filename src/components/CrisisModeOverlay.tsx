@@ -32,29 +32,29 @@ export const CrisisModeOverlay: React.FC<CrisisModeOverlayProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Modo Crise e Sobrecarga Sensorial"
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#F4F3EE] text-[#1E2026] dark:bg-[#14161A] dark:text-[#E6E8EC]"
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FAF8F5] text-[#3F414E] dark:bg-[#161822] dark:text-[#F1F2F7]"
     >
-      <header className="sticky top-0 z-10 border-b border-[#DDD9CE] bg-[#F4F3EE]/95 px-4 py-3 backdrop-blur-sm dark:border-[#262A33] dark:bg-[#14161A]/95 sm:px-6">
+      <div className="sticky top-0 z-10 border-b border-[#EAE4DC] bg-[#FAF8F5]/95 px-4 py-3.5 backdrop-blur-md dark:border-[#292D3F] dark:bg-[#161822]/95 sm:px-6">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
           <div>
-            <h1 className="text-base font-semibold text-[#1E2026] dark:text-[#F3F4F6]">
+            <h1 className="font-display text-base font-bold text-[#3F414E] dark:text-[#F1F2F7]">
               Modo Crise e Sobrecarga
             </h1>
-            <p className="text-xs text-[#575B66] dark:text-[#9CA3AF]">
-              Ambiente reduzido · sem notificações
+            <p className="text-xs text-[#7B7F91] dark:text-[#8E94AC]">
+              Ambiente reduzido · cartões, respiração e som offline
             </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#DDD9CE] bg-[#FBFAF7] px-4 py-2 text-sm font-medium text-[#1E2026] transition-colors hover:bg-[#ECEAE2] dark:border-[#2E333E] dark:bg-[#20232A] dark:text-[#E6E8EC] dark:hover:bg-[#262A33] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-[#EAE4DC] bg-[#FFFDFB] px-4 py-2 text-sm font-medium text-[#3F414E] transition-colors hover:bg-[#F3EFE9] dark:border-[#2E3348] dark:bg-[#1E2130] dark:text-[#F1F2F7] dark:hover:bg-[#262A3E] whitespace-nowrap shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             <span>Sair</span>
           </button>
         </div>
-      </header>
+      </div>
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <RegulationToolkit
