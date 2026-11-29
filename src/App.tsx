@@ -4,6 +4,7 @@ import {
   Github,
   Linkedin,
   ListChecks,
+  MessageSquarePlus,
   MessageSquareText,
   Moon,
   ShieldAlert,
@@ -331,6 +332,15 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6">
           <span>Espectro Adulto · Privacidade local no navegador</span>
           <div className="flex items-center gap-5">
+            <a
+              href={CREATOR_LINKS.feedbackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#527264] transition-colors hover:text-[#1E2026] dark:text-[#86B09E] dark:hover:text-[#E6E8EC]"
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{CREATOR_LINKS.feedbackLabel}</span>
+            </a>
             <a
               href={CREATOR_LINKS.linkedinUrl}
               target="_blank"

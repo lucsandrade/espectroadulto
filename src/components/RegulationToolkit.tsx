@@ -4,6 +4,7 @@ import {
   Github,
   Linkedin,
   Maximize2,
+  MessageSquarePlus,
   Pause,
   Play,
   Plus,
@@ -600,6 +601,20 @@ export const RegulationToolkit: React.FC<RegulationToolkitProps> = ({
           </p>
 
           <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={CREATOR_LINKS.feedbackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#6B9080] bg-[#6B9080]/15 px-3.5 py-2 text-xs font-medium text-[#1E2026] transition-colors hover:bg-[#6B9080]/25 dark:text-[#E6E8EC]"
+            >
+              <MessageSquarePlus
+                className="h-3.5 w-3.5 text-[#527264] dark:text-[#86B09E]"
+                aria-hidden="true"
+              />
+              <span>{CREATOR_LINKS.feedbackLabel}</span>
+              <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+            </a>
+
             <a
               href={CREATOR_LINKS.linkedinUrl}
               target="_blank"
