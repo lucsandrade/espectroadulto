@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {
   ArrowLeft,
-  Menu,
   Moon,
   ShieldAlert,
   Sun,
@@ -31,7 +30,6 @@ import {
 import {audioEngine, type AudioEngineState} from './utils/audioEngine';
 import {useOnlineStatus} from './hooks/useOnlineStatus';
 import {getFeatureById} from './config/navigation';
-import {AutoHideSidebar} from './components/AutoHideSidebar';
 import {HomeLanding} from './components/HomeLanding';
 import {SocialTranslator} from './components/SocialTranslator';
 import {TaskUnblocker} from './components/TaskUnblocker';
@@ -50,7 +48,6 @@ export default function App() {
   });
 
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisOpen, setCrisisOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('modo') === 'crise';
@@ -146,39 +143,16 @@ export default function App() {
         </svg>
       </div>
 
-      {/* Barra lateral que se oculta automaticamente */}
-      <AutoHideSidebar
-        isOpen={sidebarOpen}
-        onOpen={() => setSidebarOpen(true)}
-        onClose={() => setSidebarOpen(false)}
-        activeTab={activeTab}
-        onSelectTab={handleTabSelect}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        onOpenCrisisMode={() => setCrisisOpen(true)}
-      />
-
-      {/* Controles discretos no topo (sem barra de navegação no header) */}
+      {/* Controles discretos no topo (navegação central sem barra lateral) */}
       <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            onMouseEnter={() => setSidebarOpen(true)}
-            aria-label="Abrir barra lateral de navegação"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-[#EAE4DC] bg-[#FFFDFB]/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#3F414E] shadow-[0_2px_10px_rgba(63,65,78,0.04)] backdrop-blur-xs transition-colors hover:border-[#7C86E8] hover:bg-[#FFFDFB] dark:border-[#2B2F42] dark:bg-[#1E2130]/90 dark:text-[#F1F2F7] dark:hover:border-[#7C86E8] whitespace-nowrap shrink-0"
-          >
-            <Menu className="h-4 w-4 text-[#7C86E8]" aria-hidden="true" />
-            <span>Menu</span>
-          </button>
-
           {activeTab !== 'inicio' && (
             <button
               type="button"
               onClick={() => handleTabSelect('inicio')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl px-3 py-2 text-xs sm:text-sm font-medium text-[#75788A] transition-colors hover:bg-[#F2EEE8] hover:text-[#3F414E] dark:text-[#969CB5] dark:hover:bg-[#232738] dark:hover:text-[#F1F2F7] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-[#EAE4DC] bg-[#FFFDFB]/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#3F414E] shadow-[0_2px_10px_rgba(63,65,78,0.04)] backdrop-blur-xs transition-colors hover:border-[#7C86E8] hover:bg-[#FFFDFB] dark:border-[#2B2F42] dark:bg-[#1E2130]/90 dark:text-[#F1F2F7] dark:hover:border-[#7C86E8] whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 text-[#7C86E8]" aria-hidden="true" />
               <span>Início</span>
             </button>
           )}

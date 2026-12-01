@@ -123,10 +123,11 @@ export const TaskUnblocker: React.FC<TaskUnblockerProps> = ({
       }
 
       if (!res.ok || !data?.steps || data.steps.length === 0) {
-        throw new Error(
+        setError(
           data?.error ||
             'Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.'
         );
+        return;
       }
 
       const plan: ActiveTaskPlan = {
@@ -149,12 +150,8 @@ export const TaskUnblocker: React.FC<TaskUnblockerProps> = ({
       onPlanChange(plan);
       setTaskInput('');
       setShowOverview(false);
-    } catch (err) {
-      const msg =
-        err instanceof Error && err.message.startsWith('Não foi possível')
-          ? err.message
-          : 'Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.';
-      setError(msg);
+    } catch {
+      setError('Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.');
     } finally {
       setLoading(false);
     }

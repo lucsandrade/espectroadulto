@@ -71,10 +71,11 @@ export const SocialTranslator: React.FC<SocialTranslatorProps> = ({
         data = null;
       }
       if (!res.ok || !data || !data.literalMeaning) {
-        throw new Error(
+        setError(
           data?.error ||
             'Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.'
         );
+        return;
       }
 
       setResult(data);
@@ -86,12 +87,8 @@ export const SocialTranslator: React.FC<SocialTranslatorProps> = ({
         originalMessage: trimmed,
         result: data,
       });
-    } catch (err) {
-      const msg =
-        err instanceof Error && err.message.startsWith('Não foi possível')
-          ? err.message
-          : 'Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.';
-      setError(msg);
+    } catch {
+      setError('Não foi possível conectar com a IA agora. Tente novamente em alguns segundos.');
     } finally {
       setLoading(false);
     }
